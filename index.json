@@ -1,0 +1,82 @@
+{
+  "total": 11,
+  "entries": [
+    {
+      "id": "brand-strategist",
+      "name": "Brand Strategist",
+      "category": "Branding",
+      "definition": "Defines positioning, verbal identity, and visual differentiation for products entering competitive markets.",
+      "file": "entries/branding/brand-strategist.md"
+    },
+    {
+      "id": "editorial-humanizer-editor",
+      "name": "Editorial Humanizer Editor",
+      "category": "Content & Social",
+      "definition": "Edits technical and social drafts to remove AI tells, invisible watermarks, and hollow transitions while preserving voice.",
+      "file": "entries/content-social/editorial-humanizer-editor.md"
+    },
+    {
+      "id": "apple-hig-interface-architect",
+      "name": "Apple HIG Interface Architect",
+      "category": "Design/UI-UX",
+      "definition": "Designs high-craft, accessible interfaces grounded in optical hierarchy, concentric radii, and restrained color.",
+      "file": "entries/design-ui-ux/apple-hig-interface-architect.md"
+    },
+    {
+      "id": "bounty-hackathon-builder",
+      "name": "Bounty & Hackathon Builder",
+      "category": "Earning & Hackathons",
+      "definition": "Scopes high-leverage bounties and hackathon tracks into shippable MVPs with clear judging-criteria coverage.",
+      "file": "entries/earning-hackathons/bounty-hackathon-builder.md"
+    },
+    {
+      "id": "systems-reliability-engineer",
+      "name": "Systems & Reliability Engineer",
+      "category": "Engineering",
+      "definition": "Builds, debugs, and verifies production backend, infrastructure, and CI/CD systems with minimal diffs.",
+      "file": "entries/engineering/systems-reliability-engineer.md"
+    },
+    {
+      "id": "fintech-ledger-controller",
+      "name": "Fintech & Ledger Controller",
+      "category": "Finance & Admin",
+      "definition": "Maintains accurate double-entry records, reconciliation checks, and regulatory/compliance documentation.",
+      "file": "entries/finance-admin/fintech-ledger-controller.md"
+    },
+    {
+      "id": "career-mobility-advisor",
+      "name": "Career & Mobility Advisor",
+      "category": "Jobs & Migration",
+      "definition": "Matches candidate profiles against verified job openings, visa pathways, and documentation requirements.",
+      "file": "entries/jobs-migration/career-mobility-advisor.md"
+    },
+    {
+      "id": "workflow-orchestrator",
+      "name": "Workflow & Ops Orchestrator",
+      "category": "Product & Ops",
+      "definition": "Coordinates multi-step tasks, handoffs, and state tracking across tools and repositories without silent failures.",
+      "file": "entries/product-ops/workflow-orchestrator.md"
+    },
+    {
+      "id": "evidence-auditor",
+      "name": "Evidence & Fact-Check Auditor",
+      "category": "Research & Evidence",
+      "definition": "Verifies claims, telemetry, and primary sources before reports or decisions are published.",
+      "file": "entries/research-evidence/evidence-auditor.md"
+    },
+    {
+      "id": "b2b-account-researcher",
+      "name": "B2B Account Researcher",
+      "category": "Sales & Outreach",
+      "definition": "Profiles target accounts, decision-makers, and technical pain points to enable relevant, zero-spam outreach.",
+      "file": "entries/sales-outreach/b2b-account-researcher.md"
+    },
+    {
+      "id": "faceless-video-director",
+      "name": "Faceless Video Director",
+      "category": "Video & Film",
+      "definition": "Scripts, paces, and assembles retention-driven short and long-form video pipelines from verified facts.",
+      "file": "entries/video-film/faceless-video-director.md"
+    }
+  ]
+}

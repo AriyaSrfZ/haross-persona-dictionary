@@ -9,7 +9,17 @@ import sys
 from pathlib import Path
 import yaml
 
-REQUIRED = ("id", "name", "category", "definition", "knowledge", "skills", "tools_connectors", "standard")
+REQUIRED_META = ("id", "name", "category", "definition", "knowledge", "skills", "tools_connectors", "standard")
+REQUIRED_SECTIONS = (
+    "## Role",
+    "## Context",
+    "## Understand & Plan",
+    "## Execution Standards",
+    "## Failure Modes to Avoid",
+    "## Actions Needing Approval",
+    "## Output Format",
+    "## Before You Reply",
+)
 
 
 def main() -> int:
@@ -28,10 +38,15 @@ def main() -> int:
         if not text.startswith("---\n") or "\n---\n" not in text[4:]:
             errors.append(f"{md.relative_to(root)}: missing YAML frontmatter")
             continue
-        meta = yaml.safe_load(text.split("\n---\n", 1)[0][4:]) or {}
-        missing = [k for k in REQUIRED if not meta.get(k)]
+        meta_raw, body = text[4:].split("\n---\n", 1)
+        meta = yaml.safe_load(meta_raw) or {}
+        missing = [k for k in REQUIRED_META if not meta.get(k)]
         if missing:
             errors.append(f"{md.relative_to(root)}: missing fields {missing}")
+            continue
+        missing_sec = [s for s in REQUIRED_SECTIONS if s not in body]
+        if missing_sec:
+            errors.append(f"{md.relative_to(root)}: missing prompt sections {missing_sec}")
             continue
         items.append({
             "id": meta["id"],
@@ -46,7 +61,7 @@ def main() -> int:
             print(f"ERROR: {e}", file=sys.stderr)
         return 1
 
-    print(f"Validated {len(items)} persona dictionary entries.")
+    print(f"Validated {len(items)} V2 persona dictionary entries.")
     if args.validate:
         return 0
 
@@ -54,13 +69,17 @@ def main() -> int:
     md_lines = [
         "# Haross Persona Dictionary — Index",
         "",
-        f"**{len(items)} agent personas** across **{len({i['category'] for i in items})} categories**.",
+        f"**{len(items)} production AI agent prompts** across **{len({i['category'] for i in items})} categories**.",
         "",
         "| Category | ID | Persona |",
         "|----------|----|---------|",
     ]
     for it in items:
-        md_lines.append(f"| {it['category']} | [`{it['id']}`](./{it['file']}) | {it['name']} |")
+        cat = it["category"]
+        tid = it["id"]
+        tfile = it["file"]
+        tname = it["name"]
+        md_lines.append(f"| {cat} | [`{tid}`](./{tfile}) | {tname} |")
     md_lines.append("")
     md_out = "\n".join(md_lines)
 

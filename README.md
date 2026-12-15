@@ -3,7 +3,9 @@
 [![Validate Persona Dictionary](https://github.com/AriyaSrfZ/haross-persona-dictionary/actions/workflows/validate.yml/badge.svg)](https://github.com/AriyaSrfZ/haross-persona-dictionary/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A structured, machine-readable dictionary of **AI agent personas** across 11 operational domains. Every entry defines the role, mental model, core skills, expected tools/MCP connectors, and strict verification standard in both YAML frontmatter and Markdown.
+A modular, vendor-neutral dictionary of **AI agent system prompts** across 11 operational domains—built with a **3-tier Universal Behavioral Kernel** (`core`, `balanced`, `complete`) paired with domain-specific execution standards, failure modes, and approval gates.
+
+Works cleanly across **Claude, ChatGPT, Gemini, DeepSeek, Qwen, Antigravity, Cursor, and MCP servers** without vendor-specific XML or internal tool bloat.
 
 ## Quick Start
 
@@ -11,22 +13,25 @@ A structured, machine-readable dictionary of **AI agent personas** across 11 ope
 git clone https://github.com/AriyaSrfZ/haross-persona-dictionary.git
 cd haross-persona-dictionary
 
-# Browse all entries
-cat INDEX.md
+# List available personas
+python3 scripts/render_prompt.py --list
 
-# Validate entries & index
+# Render a ready-to-paste prompt (tiers: core | balanced | complete)
+python3 scripts/render_prompt.py --persona systems-reliability-engineer --tier balanced
+
+# Validate entries & run tests
 python3 scripts/build_index.py --validate
-python3 scripts/build_index.py --check
+python3 -m unittest discover -s tests -v
 ```
 
-### Use in System Prompts or MCP Servers
-Load any file from `entries/` (or query `index.json`) as an agent primer:
+## Architecture: Kernel + Domain Overlay
 
-```python
-from pathlib import Path
-persona = Path("entries/engineering/systems-reliability-engineer.md").read_text()
-# Inject into your agent system prompt or MCP resource
-```
+1. **`kernel/` (Universal Behavioral Kernel):**
+   - [`kernel/core.md`](kernel/core.md) — Minimal token footprint for fast/lightweight models (`DeepSeek`, `Flash`, `Qwen`).
+   - [`kernel/balanced.md`](kernel/balanced.md) — Recommended default for daily engineering, product, and research work.
+   - [`kernel/complete.md`](kernel/complete.md) — Full behavioral, debugging, review, and verification spec.
+2. **`entries/` (11 Domain Personas):**
+   Each entry adds domain-specific `Context`, `Understand & Plan`, `Execution Standards`, `Failure Modes to Avoid`, `Actions Needing Approval`, `Output Format`, and `Before You Reply` checks.
 
 ## Categories (11)
 
@@ -44,11 +49,10 @@ persona = Path("entries/engineering/systems-reliability-engineer.md").read_text(
 | Research & Evidence | [`evidence-auditor`](entries/research-evidence/evidence-auditor.md) |
 | Finance & Admin | [`fintech-ledger-controller`](entries/finance-admin/fintech-ledger-controller.md) |
 
-## Repository Layout
-- [`entries/`](entries/) — YAML-frontmatter + Markdown persona definitions
-- [`index.json`](index.json) & [`INDEX.md`](INDEX.md) — generated machine & human indexes
-- [`SCHEMA.md`](SCHEMA.md) — entry schema specification
-- [`AGENTS.md`](AGENTS.md) — guidelines for AI agents maintaining this dictionary
+## Using in Antigravity & Muse
+- **Antigravity Rules:** Drop `kernel/balanced.md` into `~/.gemini/config/rules/` (or `.agents/rules/`) for always-on behavioral hygiene.
+- **Antigravity Subagents:** Pass output of `scripts/render_prompt.py --persona <slug> --tier balanced` into `define_subagent` `system_prompt`.
+- **Muse (`DeepSeek` / `OpenRouter` / `CDP`):** Use `--tier core` for fast/cheap models and `--tier balanced` or `complete` for heavy reasoning models.
 
 ## License
 MIT — see [LICENSE](LICENSE).
